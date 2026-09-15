@@ -1,0 +1,279 @@
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.querySelector(".site-header");
+  var onScroll = function () {
+    if (window.scrollY > 24) {
+      header.classList.add("is-stuck");
+    } else {
+      header.classList.remove("is-stuck");
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  var toggle = document.querySelector(".nav__toggle");
+  var links = document.getElementById("nav-links");
+
+  if (toggle && links) {
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+    });
+
+    links.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        links.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Apri il menu");
+      }
+    });
+  }
+
+  var revealTargets = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealTargets.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  } else {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+    );
+    revealTargets.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+
+  var formatNumber = function (value, decimals) {
+    var rounded = Number(value).toFixed(decimals);
+    var parts = rounded.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return parts.join(",");
+  };
+
+  var animateCounter = function (el) {
+    var target = parseFloat(el.getAttribute("data-value"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var duration = 1400;
+    var start = null;
+
+    if (document.documentElement.classList.contains("calm")) {
+      el.textContent = formatNumber(target, decimals);
+      return;
+    }
+
+    var step = function (timestamp) {
+      if (document.documentElement.classList.contains("calm")) {
+        el.textContent = formatNumber(target, decimals);
+        return;
+      }
+      if (start === null) {
+        start = timestamp;
+      }
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatNumber(target * eased, decimals);
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = formatNumber(target, decimals);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  };
+
+  var counters = document.querySelectorAll("[data-counter]");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    counters.forEach(function (el) {
+      var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      el.textContent = formatNumber(parseFloat(el.getAttribute("data-value")), decimals);
+    });
+  } else {
+    var counterObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+    counters.forEach(function (el) {
+      counterObserver.observe(el);
+    });
+  }
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__links a"));
+  var sections = navLinks
+    .map(function (link) {
+      var id = link.getAttribute("href").replace("#", "");
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+
+  if (sections.length && "IntersectionObserver" in window) {
+    var activeObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            navLinks.forEach(function (link) {
+              var matches = link.getAttribute("href") === "#" + entry.target.id;
+              if (matches) {
+                link.setAttribute("aria-current", "true");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach(function (section) {
+      activeObserver.observe(section);
+    });
+  }
+
+  var sensoryToggle = document.querySelector("[data-sensory-toggle]");
+  var sensoryLabel = sensoryToggle
+    ? sensoryToggle.querySelector(".sensory-toggle__label")
+    : null;
+
+  var isCalm = function () {
+    return document.documentElement.classList.contains("calm");
+  };
+
+  var finishCounters = function () {
+    counters.forEach(function (el) {
+      var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      el.textContent = formatNumber(parseFloat(el.getAttribute("data-value")), decimals);
+    });
+  };
+
+  var reflectCalm = function (on) {
+    if (sensoryToggle) {
+      sensoryToggle.setAttribute("aria-pressed", String(on));
+      sensoryToggle.setAttribute(
+        "aria-label",
+        on ? "Riattiva gli stimoli visivi e il movimento" : "Attenua gli stimoli visivi e il movimento"
+      );
+      if (sensoryLabel) {
+        sensoryLabel.textContent = on ? "Stimoli ridotti" : "Attenua gli stimoli";
+      }
+    }
+    revealTargets.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+    if (on) {
+      finishCounters();
+    }
+  };
+
+  if (sensoryToggle) {
+    reflectCalm(isCalm());
+    sensoryToggle.addEventListener("click", function () {
+      var on = document.documentElement.classList.toggle("calm");
+      try {
+        window.localStorage.setItem("csb-calm", on ? "1" : "0");
+      } catch (e) {}
+      reflectCalm(on);
+    });
+  }
+
+  var sensoryDemo = document.querySelector("[data-sensory-demo]");
+  if (sensoryDemo) {
+    var stage = sensoryDemo.querySelector("[data-sensory-stage]");
+    var readout = sensoryDemo.querySelector("[data-sensory-readout]");
+    var inputs = {};
+    var presets = Array.prototype.slice.call(
+      sensoryDemo.querySelectorAll("[data-preset]")
+    );
+
+    Array.prototype.forEach.call(
+      sensoryDemo.querySelectorAll("[data-sensory]"),
+      function (input) {
+        inputs[input.getAttribute("data-sensory")] = input;
+        input.addEventListener("input", updateDemo);
+      }
+    );
+
+    presets.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var values = btn.getAttribute("data-preset").split(",");
+        inputs.l.value = values[0];
+        inputs.s.value = values[1];
+        inputs.t.value = values[2];
+        updateDemo();
+      });
+    });
+
+    function updateDemo() {
+      var l = Number(inputs.l.value);
+      var s = Number(inputs.s.value);
+      var t = Number(inputs.t.value);
+
+      stage.style.setProperty("--l", String(l / 100));
+      stage.style.setProperty("--s", String(s / 100));
+      stage.style.setProperty("--t", String(t / 100));
+
+      inputs.l.nextElementSibling.textContent = l + "%";
+      inputs.s.nextElementSibling.textContent = s + "%";
+      inputs.t.nextElementSibling.textContent = t + "%";
+
+      if (readout) {
+        readout.textContent = "Luce " + l + " · Suono " + s + " · Tocco " + t;
+      }
+
+      presets.forEach(function (btn) {
+        var values = btn.getAttribute("data-preset").split(",");
+        btn.setAttribute(
+          "aria-pressed",
+          String(
+            l === Number(values[0]) &&
+              s === Number(values[1]) &&
+              t === Number(values[2])
+          )
+        );
+      });
+    }
+
+    updateDemo();
+  }
+
+  var giveSim = document.querySelector("[data-give-sim]");
+  if (giveSim) {
+    var giveRange = giveSim.querySelector("[data-give-range]");
+    var giveAmount = giveSim.querySelector("[data-give-amount]");
+    var givePaths = giveSim.querySelector("[data-give-paths]");
+    var giveNet = giveSim.querySelector("[data-give-net]");
+
+    var updateGive = function () {
+      var amount = Number(giveRange.value);
+      giveAmount.textContent = formatNumber(amount, 0) + " €";
+      givePaths.textContent = String(Math.round(amount / 4000));
+      giveNet.textContent = formatNumber(amount * 0.76, 0) + " €";
+    };
+
+    giveRange.addEventListener("input", updateGive);
+    updateGive();
+  }
+
+  var year = document.getElementById("year");
+  if (year) {
+    year.textContent = String(new Date().getFullYear());
+  }
+})();
