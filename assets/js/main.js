@@ -272,6 +272,49 @@
     updateGive();
   }
 
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(copyButtons, function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.querySelector(
+        '[data-copy-value="' + btn.getAttribute("data-copy") + '"]'
+      );
+      if (!target) return;
+      var text = target.textContent.trim();
+
+      var done = function () {
+        var original = btn.getAttribute("data-label") || btn.textContent;
+        btn.setAttribute("data-label", original);
+        btn.textContent = "Copiato ✓";
+        btn.classList.add("is-copied");
+        window.setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove("is-copied");
+        }, 2200);
+      };
+
+      var fallback = function () {
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (e) {}
+        document.body.removeChild(field);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
   var year = document.getElementById("year");
   if (year) {
     year.textContent = String(new Date().getFullYear());

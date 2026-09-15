@@ -1019,13 +1019,63 @@ PAGES["il-piano"] = chapterPage("il-piano", {
 PAGES["sostenici"] = chapterPage("sostenici", {
   title: "Sostienici — Chirurgia Senza Barriere APS",
   description:
-    "Quanto costa un percorso, i livelli di partecipazione, il vantaggio fiscale, cosa riceve chi sostiene il progetto e il valore per l’impresa (ESG e Agenda 2030).",
+    "Come sostenere Chirurgia Senza Barriere APS: 5×1000 senza spendere nulla oppure bonifico bancario. I modi di donare spiegati in modo semplice, più i livelli per imprese e partner.",
   active: "sostenici",
   num: "07",
-  heading: "Ogni livello corrisponde a persone curate e rendicontate.",
-  lede: "La forma di sostegno più diretta è il finanziamento di un numero definito di percorsi. Il valore di riferimento è 4.000 euro per percorso completo.",
+  heading: "Sostenere è semplice.",
+  lede: "Puoi aiutarci con il 5×1000, che non ti costa nulla, oppure con un bonifico. Qui trovi come fare, passo per passo: niente registrazioni, niente da scaricare.",
   body: `    <section class="section section--tight">
       <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Come donare</span>
+          <h2>Scegli il modo più comodo.</h2>
+          <p>Non serve registrarsi e non devi scaricare niente. Il 5×1000 non ti costa nulla; il bonifico lo puoi fare dall’app della tua banca oppure allo sportello, con l’aiuto di chi vuoi.</p>
+        </div>
+        <div class="donate">
+          <article class="donate-card donate-card--feature reveal">
+            <span class="donate-card__tag">Il più semplice · non costa nulla</span>
+            <h3>5×1000</h3>
+            <p>Nella dichiarazione dei redditi firma nel riquadro <strong>“Sostegno degli enti del Terzo Settore”</strong> e scrivi il nostro codice fiscale.</p>
+            <div class="copy-field">
+              <span class="copy-field__label">Codice fiscale</span>
+              <span class="copy-field__row">
+                <span class="copy-field__value" data-copy-value="cf">96647730587</span>
+                <button class="copy-btn" type="button" data-copy="cf" aria-label="Copia il codice fiscale nel riquadro">Copia</button>
+              </span>
+            </div>
+            <p class="donate-card__note">Non paghi niente in più: è una parte delle tasse che già versi, che invece di andare allo Stato va al progetto.</p>
+          </article>
+          <article class="donate-card reveal" style="--delay:80ms">
+            <span class="donate-card__tag">Bonifico bancario</span>
+            <h3>Bonifico</h3>
+            <p>Puoi disporlo dall’app della tua banca o allo sportello. Questi sono i dati da indicare:</p>
+            <dl class="donate-data">
+              <div><dt>Intestatario</dt><dd>APS Chirurgia Senza Barriere</dd></div>
+              <div><dt>Banca</dt><dd>CREDEM</dd></div>
+              <div>
+                <dt>IBAN</dt>
+                <dd>
+                  <span class="copy-field__row">
+                    <span class="copy-field__value" data-copy-value="iban">IT45Z0303203203010001207192</span>
+                    <button class="copy-btn" type="button" data-copy="iban" aria-label="Copia l’IBAN">Copia</button>
+                  </span>
+                </dd>
+              </div>
+              <div><dt>Causale</dt><dd>Donazione – Nome e Cognome</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="donate-help reveal">Le donazioni online con carta saranno attivate a breve. Se hai bisogno di una mano, scrivi a <a href="mailto:info@chirurgiasenzabarriere.it?subject=Chirurgia%20Senza%20Barriere%20%E2%80%94%20voglio%20donare">info@chirurgiasenzabarriere.it</a>: ti rispondiamo e ti guidiamo passo per passo.</p>
+      </div>
+    </section>
+
+    <section class="section divider-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow--gold">Per le imprese e i partner</span>
+          <h2>Finanziare percorsi interi.</h2>
+          <p>Se rappresenti un’impresa, un ente o una fondazione puoi sostenere il progetto finanziando un numero definito di percorsi. Il valore di riferimento è 4.000 euro per percorso completo.</p>
+        </div>
         <div class="levels">
           <article class="level reveal">
             
