@@ -1035,15 +1035,19 @@ PAGES["sostenici"] = chapterPage("sostenici", {
           <article class="donate-card donate-card--feature reveal">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
             <h3>5×1000</h3>
-            <p>Nella dichiarazione dei redditi firma nel riquadro <strong>“Sostegno degli enti del Terzo Settore”</strong> e scrivi il nostro codice fiscale.</p>
+            <p>Con il 5×1000 dai al progetto una parte delle tasse che già paghi. <strong>Non spendi un euro in più.</strong></p>
+            <ol class="donate-steps">
+              <li>Nella dichiarazione dei redditi (730 o Unico) cerca il riquadro <strong>“Sostegno degli enti del Terzo Settore”</strong>.</li>
+              <li>Firma e scrivi il nostro codice fiscale.</li>
+              <li>Non devi fare altro. Se preferisci, il CAF o il commercialista lo fanno per te.</li>
+            </ol>
             <div class="copy-field">
               <span class="copy-field__label">Codice fiscale</span>
               <span class="copy-field__row">
                 <span class="copy-field__value" data-copy-value="cf">96647730587</span>
-                <button class="copy-btn" type="button" data-copy="cf" aria-label="Copia il codice fiscale nel riquadro">Copia</button>
+                <button class="copy-btn" type="button" data-copy="cf" aria-label="Copia il codice fiscale">Copia</button>
               </span>
             </div>
-            <p class="donate-card__note">Non paghi niente in più: è una parte delle tasse che già versi, che invece di andare allo Stato va al progetto.</p>
           </article>
           <article class="donate-card reveal" style="--delay:80ms">
             <span class="donate-card__tag">Bonifico bancario</span>
@@ -1065,17 +1069,53 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             </dl>
           </article>
         </div>
-        <p class="donate-help reveal">Le donazioni online con carta saranno attivate a breve. Se hai bisogno di una mano, scrivi a <a href="mailto:info@chirurgiasenzabarriere.it?subject=Chirurgia%20Senza%20Barriere%20%E2%80%94%20voglio%20donare">info@chirurgiasenzabarriere.it</a>: ti rispondiamo e ti guidiamo passo per passo.</p>
+        <div class="donate-help reveal">
+          <p>Le donazioni online con carta saranno attivate a breve. <strong>Hai bisogno di una mano?</strong> Scrivici: ti rispondiamo e ti guidiamo passo per passo.</p>
+          <a class="btn btn--solid" href="mailto:info@chirurgiasenzabarriere.it?subject=Chirurgia%20Senza%20Barriere%20%E2%80%94%20voglio%20donare">Scrivi all’associazione <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
     <section class="section divider-top">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow--gold">Per le imprese e i partner</span>
-          <h2>Finanziare percorsi interi.</h2>
-          <p>Se rappresenti un’impresa, un ente o una fondazione puoi sostenere il progetto finanziando un numero definito di percorsi. Il valore di riferimento è 4.000 euro per percorso completo.</p>
+          <span class="eyebrow eyebrow--teal">A cosa serve la tua donazione</span>
+          <h2>Nessun paziente paga. Pagano le donazioni.</h2>
+          <p>Ogni percorso è finanziato da chi sostiene il progetto. Ecco che cosa rende possibile ogni contributo.</p>
         </div>
+        <div class="stats reveal">
+          <div class="stat">
+            <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
+            <div class="stat__label">a carico del paziente, in ogni fase</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value"><span data-counter data-value="150">150</span></div>
+            <div class="stat__label">percorsi gratuiti entro il 2028</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value"><span data-counter data-value="81">81</span>%</div>
+            <div class="stat__label">delle risorse direttamente agli interventi</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value"><span data-counter data-value="1.39" data-decimals="2">1,39</span>&nbsp;€</div>
+            <div class="stat__label">di cure per ogni euro donato</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="proposal">
+      <summary>
+        <div class="container">
+          <span class="proposal__eyebrow">Per le imprese, gli enti e le fondazioni</span>
+          <span class="proposal__title">Proposta completa per i partner</span>
+          <span class="proposal__hint">Livelli di partecipazione, costo del percorso, deduzioni fiscali, che cosa riceve chi sostiene, Agenda 2030 e i principi del modello.</span>
+          <span class="proposal__toggle">Apri la proposta</span>
+        </div>
+      </summary>
+
+    <section class="section divider-top">
+      <div class="container">
         <div class="levels">
           <article class="level reveal">
             
@@ -1229,6 +1269,7 @@ PAGES["sostenici"] = chapterPage("sostenici", {
         </div>
       </div>
     </section>
+    </details>
 
     <section class="section section--tight">
       <div class="container">

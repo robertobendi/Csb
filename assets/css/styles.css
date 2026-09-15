@@ -1256,12 +1256,6 @@ table.data thead .col-csb {
   color: var(--ink-mid);
 }
 
-.donate-card__note {
-  margin-top: 1.1rem;
-  font-size: 0.95rem;
-  color: var(--ink-light);
-}
-
 .copy-field {
   margin-top: 1.1rem;
 }
@@ -1350,20 +1344,134 @@ table.data thead .col-csb {
   color: var(--ink);
 }
 
+.donate-steps {
+  counter-reset: dstep;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.donate-steps li {
+  position: relative;
+  padding-left: 2.5rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
+
+.donate-steps li::before {
+  counter-increment: dstep;
+  content: counter(dstep);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .donate-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: clamp(1.1rem, 2vw, 1.5rem);
-  padding: 1.1rem 1.3rem;
-  border-radius: var(--radius-sm);
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.2rem, 2.4vw, 1.7rem);
+  border-radius: var(--radius);
   background: var(--warm-white);
   border-left: 3px solid var(--teal);
+}
+
+.donate-help p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.02rem;
+  color: var(--ink-mid);
+}
+
+.donate-help .btn {
+  flex: none;
+}
+
+/* proposta istituzionale richiudibile: fuori dai piedi per il donatore comune */
+.proposal > summary {
+  cursor: pointer;
+  list-style: none;
+  padding-block: clamp(1.5rem, 2.8vw, 2.4rem);
+  background: rgba(107, 21, 53, 0.028);
+  transition: background-color 0.3s var(--ease);
+}
+
+.proposal > summary::-webkit-details-marker {
+  display: none;
+}
+
+.proposal > summary:hover {
+  background: var(--burgundy-pale);
+}
+
+.proposal > summary:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: -4px;
+}
+
+.proposal > summary .container {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.proposal__eyebrow {
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.proposal__title {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.proposal__hint {
+  max-width: 70ch;
   font-size: 1rem;
   color: var(--ink-mid);
 }
 
-.donate-help a {
+.proposal__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--burgundy);
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
+}
+
+.proposal__toggle::after {
+  content: "↓";
+  font-size: 1.05rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.proposal[open] .proposal__toggle::after {
+  transform: rotate(180deg);
+}
+
+/* il contenuto appare subito all'apertura, senza attese di animazione */
+.proposal[open] .reveal {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- levels ---------- */
