@@ -254,22 +254,47 @@
     updateDemo();
   }
 
-  var giveSim = document.querySelector("[data-give-sim]");
-  if (giveSim) {
-    var giveRange = giveSim.querySelector("[data-give-range]");
-    var giveAmount = giveSim.querySelector("[data-give-amount]");
-    var givePaths = giveSim.querySelector("[data-give-paths]");
-    var giveNet = giveSim.querySelector("[data-give-net]");
+  var socioForm = document.querySelector("[data-socio-form]");
+  if (socioForm) {
+    var formError = socioForm.querySelector("[data-form-error]");
+    var formDone = socioForm.querySelector("[data-form-done]");
 
-    var updateGive = function () {
-      var amount = Number(giveRange.value);
-      giveAmount.textContent = formatNumber(amount, 0) + " €";
-      givePaths.textContent = String(Math.round(amount / 4000));
-      giveNet.textContent = formatNumber(amount * 0.76, 0) + " €";
-    };
+    socioForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formDone.hidden = true;
 
-    giveRange.addEventListener("input", updateGive);
-    updateGive();
+      var invalid = Array.prototype.filter.call(socioForm.elements, function (el) {
+        return el.willValidate && !el.checkValidity();
+      });
+      Array.prototype.forEach.call(socioForm.elements, function (el) {
+        if (el.willValidate) el.setAttribute("aria-invalid", String(invalid.indexOf(el) !== -1));
+      });
+      if (invalid.length) {
+        formError.textContent = "Controlla i campi evidenziati: " + invalid.length + (invalid.length === 1 ? " campo da completare o correggere." : " campi da completare o correggere.");
+        formError.hidden = false;
+        invalid[0].focus();
+        return;
+      }
+      formError.hidden = true;
+
+      var lines = ["Richiesta di ammissione a socio — Chirurgia Senza Barriere APS", ""];
+      Array.prototype.forEach.call(socioForm.elements, function (el) {
+        if (!el.name) return;
+        if (el.type === "checkbox") {
+          lines.push(el.name + ": " + (el.checked ? "sì" : "no"));
+        } else {
+          lines.push(el.name + ": " + el.value.trim());
+        }
+      });
+      lines.push("", "Il/La sottoscritto/a conferma le dichiarazioni di adesione riportate nel modulo sul sito.");
+
+      var name = socioForm.elements["Nome"].value.trim() + " " + socioForm.elements["Cognome"].value.trim();
+      window.location.href =
+        "mailto:" + socioForm.getAttribute("data-to") +
+        "?subject=" + encodeURIComponent("Domanda di ammissione a socio — " + name) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      formDone.hidden = false;
+    });
   }
 
   var copyButtons = document.querySelectorAll("[data-copy]");
