@@ -1,31 +1,23 @@
-const donationSlider = document.querySelector("[data-donation-slider]");
-const donationAmount = donationSlider.querySelector("#donation-amount");
-const donationValue = donationSlider.querySelector("[data-donation-value]");
-const donationTotal = donationSlider.querySelector("[data-donation-total]");
-const donationPhotos = [...document.querySelectorAll("[data-donation-photo-from]")];
-const exampleDonors = Number(donationSlider.dataset.exampleDonors);
-const formatEuros = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
+const impactSlider = document.querySelector("[data-donation-slider]");
+const impactStage = impactSlider.querySelector("#donation-stage");
+const impactSteps = impactSlider.querySelectorAll("[data-impact-step]");
+const impactPanels = impactSlider.querySelectorAll("[data-impact-panel]");
+const impactPhotos = document.querySelectorAll("[data-impact-photo]");
 
-function renderDonationExample() {
-  const amount = donationAmount.valueAsNumber;
-  if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(exampleDonors) || exampleDonors <= 0) {
-    return;
-  }
+function renderDonationImpact() {
+  const selected = impactStage.valueAsNumber;
+  impactStage.setAttribute("aria-valuetext", impactPanels[selected].querySelector("h3").textContent);
 
-  const amountLabel = `${amount} €`;
-  donationValue.textContent = amountLabel;
-  donationAmount.setAttribute("aria-valuetext", amountLabel);
-  donationTotal.textContent = `${formatEuros.format(amount * exampleDonors)} €`;
-
-  const activePhoto = donationPhotos.filter((photo) => Number(photo.dataset.donationPhotoFrom) <= amount).pop();
-  donationPhotos.forEach((photo) => {
-    const current = photo === activePhoto;
-    photo.classList.toggle("is-current", current);
-    photo.setAttribute("aria-hidden", String(!current));
+  impactPanels.forEach((panel, index) => {
+    const current = index === selected;
+    impactSteps[index].classList.toggle("is-current", current);
+    panel.classList.toggle("is-current", current);
+    panel.setAttribute("aria-hidden", String(!current));
+    impactPhotos[index].classList.toggle("is-current", current);
+    impactPhotos[index].setAttribute("aria-hidden", String(!current));
   });
-
-  donationSlider.hidden = false;
 }
 
-renderDonationExample();
-donationAmount.addEventListener("input", renderDonationExample);
+renderDonationImpact();
+impactStage.addEventListener("input", renderDonationImpact);
+impactSlider.hidden = false;

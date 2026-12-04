@@ -26,8 +26,6 @@ const SITE = {
   donationUrl: "https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8",
 };
 
-const exampleDonors = 10;
-
 // Per aggiungere un video basta aggiungere una voce: compare in "News e video"
 // (il più recente per primo). `drive` è l'ID del file Google Drive, condiviso
 // come "chiunque abbia il link".
@@ -1343,10 +1341,31 @@ PAGES["il-piano"] = chapterPage("il-piano", {
     </section>`,
 });
 
-const donationExamples = [
-  { from: 5, image: "foto-sorriso.jpg", alt: "Una bambina sorride alla persona accanto a lei", caption: "La persona al centro" },
-  { from: 40, image: "foto-mani.jpg", alt: "Un medico tiene la mano di una persona", caption: "Il tempo di prendersi cura" },
-  { from: 75, image: "foto-team.jpg", alt: "Operatori sanitari si abbracciano in sala operatoria", caption: "La cura è un lavoro di squadra" },
+const donationStages = [
+  {
+    label: "Prima",
+    title: "Preparare la visita",
+    text: "L’équipe ascolta la persona e chi la accompagna, raccoglie le sue esigenze sensoriali e, quando possibile, le fa conoscere l’ambiente prima della visita.",
+    image: "foto-mani.jpg",
+    alt: "Due persone si tengono per mano in un ambiente sanitario",
+    caption: "Il tempo di ascoltare",
+  },
+  {
+    label: "Durante",
+    title: "Accedere alle cure",
+    text: "L’équipe adatta l’ambiente e il percorso alle esigenze della persona, così può ricevere cure odontoiatriche o chirurgiche senza ricovero.",
+    image: "foto-team.jpg",
+    alt: "Operatori sanitari si abbracciano in sala operatoria",
+    caption: "Una squadra per la cura",
+  },
+  {
+    label: "Dopo",
+    title: "Essere seguiti dopo la cura",
+    text: "Dopo l’intervento, l’équipe verifica l’esito delle cure, raccoglie il riscontro di chi ha accompagnato la persona e programma i controlli.",
+    image: "foto-sorriso.jpg",
+    alt: "Una bambina sorride alla persona accanto a lei",
+    caption: "La persona al centro",
+  },
 ];
 
 PAGES["sostenici"] = chapterPage("sostenici", {
@@ -1364,13 +1383,18 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
-            <div class="donation-example" data-donation-slider data-example-donors="${exampleDonors}" hidden>
-              <div class="donation-example__amount">
-                <label for="donation-amount">Simula una donazione</label>
-                <strong data-donation-value aria-hidden="true"></strong>
+            <div class="donation-impact" data-donation-slider hidden>
+              <label for="donation-stage">Scopri il percorso che sostieni</label>
+              <input id="donation-stage" type="range" min="0" max="${donationStages.length - 1}" step="1" value="0">
+              <div class="donation-impact__steps" aria-hidden="true">
+${donationStages.map(({ label }, index) => `                <span data-impact-step${index === 0 ? ' class="is-current"' : ""}>${label}</span>`).join("\n")}
               </div>
-              <input id="donation-amount" type="range" min="5" max="100" step="5" value="25">
-              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">Il totale di ${exampleDonors} donazioni come questa <strong data-donation-total></strong></p>
+              <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
+${donationStages.map(({ title, text }, index) => `                <div class="donation-impact__panel${index === 0 ? " is-current" : ""}" data-impact-panel${index === 0 ? "" : ' aria-hidden="true"'}>
+                  <h3>${title}</h3>
+                  <p>${text}</p>
+                </div>`).join("\n")}
+              </div>
             </div>
             <a class="btn btn--solid" href="${SITE.donationUrl}">Dona ora con Nexi</a>
             <p class="donation-feature__note">Su Nexi scegli tu l’importo, a partire da 1 €.</p>
@@ -1383,7 +1407,7 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             </details>
           </div>
           <div class="donation-feature__photos">
-${donationExamples.map(({ from, image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-donation-photo-from="${from}"${index === 0 ? "" : ' aria-hidden="true"'}>
+${donationStages.map(({ image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-impact-photo${index === 0 ? "" : ' aria-hidden="true"'}>
               <img src="assets/img/${image}" alt="${alt}" decoding="async">
               <figcaption>${caption}</figcaption>
             </figure>`).join("\n")}

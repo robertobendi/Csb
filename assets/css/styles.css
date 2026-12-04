@@ -1297,30 +1297,18 @@ table.data thead .col-csb {
   }
 }
 
-.donation-example:not([hidden]) {
+.donation-impact:not([hidden]) {
   display: block;
   margin: 1.3rem 0 1.45rem;
   padding-block: 1rem;
   border-block: 1px solid var(--border);
 }
 
-.donation-example__amount {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
+.donation-impact label {
   font-weight: 650;
 }
 
-.donation-example__amount strong {
-  flex: 0 0 5ch;
-  color: var(--teal-dark);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.donation-example input[type="range"] {
+.donation-impact input[type="range"] {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -1329,19 +1317,47 @@ table.data thead .col-csb {
   cursor: pointer;
 }
 
-.donation-example__calculation {
-  margin: 0.15rem 0 0.2rem;
-  color: var(--teal-dark);
-  font-size: clamp(0.95rem, 0.88rem + 0.45vw, 1.2rem);
-  font-variant-numeric: tabular-nums;
+.donation-impact__steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  color: var(--ink-light);
+  font-size: 0.85rem;
 }
 
-.donation-example__calculation strong {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.65rem;
+.donation-impact__steps .is-current {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.donation-impact__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--teal-pale);
+}
+
+.donation-impact__panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.donation-impact__panel.is-current {
+  visibility: visible;
+}
+
+.donation-impact__panel h3 {
+  margin-bottom: 0.3rem;
+  color: var(--teal-dark);
+  font-size: clamp(1.15rem, 1rem + 0.55vw, 1.5rem);
   line-height: 1.2;
-  white-space: nowrap;
+  text-wrap: wrap;
+}
+
+.donation-impact__panel p {
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .donation-feature__note {

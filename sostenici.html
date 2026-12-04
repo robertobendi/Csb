@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f2416184c303">
+  <link rel="stylesheet" href="assets/css/styles.css?v=272ae4e00531">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -74,13 +74,28 @@
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
-            <div class="donation-example" data-donation-slider data-example-donors="10" hidden>
-              <div class="donation-example__amount">
-                <label for="donation-amount">Simula una donazione</label>
-                <strong data-donation-value aria-hidden="true"></strong>
+            <div class="donation-impact" data-donation-slider hidden>
+              <label for="donation-stage">Scopri il percorso che sostieni</label>
+              <input id="donation-stage" type="range" min="0" max="2" step="1" value="0">
+              <div class="donation-impact__steps" aria-hidden="true">
+                <span data-impact-step class="is-current">Prima</span>
+                <span data-impact-step>Durante</span>
+                <span data-impact-step>Dopo</span>
               </div>
-              <input id="donation-amount" type="range" min="5" max="100" step="5" value="25">
-              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">Il totale di 10 donazioni come questa <strong data-donation-total></strong></p>
+              <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
+                <div class="donation-impact__panel is-current" data-impact-panel>
+                  <h3>Preparare la visita</h3>
+                  <p>L’équipe ascolta la persona e chi la accompagna, raccoglie le sue esigenze sensoriali e, quando possibile, le fa conoscere l’ambiente prima della visita.</p>
+                </div>
+                <div class="donation-impact__panel" data-impact-panel aria-hidden="true">
+                  <h3>Accedere alle cure</h3>
+                  <p>L’équipe adatta l’ambiente e il percorso alle esigenze della persona, così può ricevere cure odontoiatriche o chirurgiche senza ricovero.</p>
+                </div>
+                <div class="donation-impact__panel" data-impact-panel aria-hidden="true">
+                  <h3>Essere seguiti dopo la cura</h3>
+                  <p>Dopo l’intervento, l’équipe verifica l’esito delle cure, raccoglie il riscontro di chi ha accompagnato la persona e programma i controlli.</p>
+                </div>
+              </div>
             </div>
             <a class="btn btn--solid" href="https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8">Dona ora con Nexi</a>
             <p class="donation-feature__note">Su Nexi scegli tu l’importo, a partire da 1 €.</p>
@@ -93,21 +108,21 @@
             </details>
           </div>
           <div class="donation-feature__photos">
-            <figure class="donation-feature__photo is-current" data-donation-photo-from="5">
+            <figure class="donation-feature__photo is-current" data-impact-photo>
+              <img src="assets/img/foto-mani.jpg" alt="Due persone si tengono per mano in un ambiente sanitario" decoding="async">
+              <figcaption>Il tempo di ascoltare</figcaption>
+            </figure>
+            <figure class="donation-feature__photo" data-impact-photo aria-hidden="true">
+              <img src="assets/img/foto-team.jpg" alt="Operatori sanitari si abbracciano in sala operatoria" decoding="async">
+              <figcaption>Una squadra per la cura</figcaption>
+            </figure>
+            <figure class="donation-feature__photo" data-impact-photo aria-hidden="true">
               <img src="assets/img/foto-sorriso.jpg" alt="Una bambina sorride alla persona accanto a lei" decoding="async">
               <figcaption>La persona al centro</figcaption>
             </figure>
-            <figure class="donation-feature__photo" data-donation-photo-from="40" aria-hidden="true">
-              <img src="assets/img/foto-mani.jpg" alt="Un medico tiene la mano di una persona" decoding="async">
-              <figcaption>Il tempo di prendersi cura</figcaption>
-            </figure>
-            <figure class="donation-feature__photo" data-donation-photo-from="75" aria-hidden="true">
-              <img src="assets/img/foto-team.jpg" alt="Operatori sanitari si abbracciano in sala operatoria" decoding="async">
-              <figcaption>La cura è un lavoro di squadra</figcaption>
-            </figure>
           </div>
         </section>
-        <script src="assets/js/donation-slider.js?v=125844c65394" defer></script>
+        <script src="assets/js/donation-slider.js?v=c4ca5cae735f" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
