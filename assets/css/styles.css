@@ -1325,6 +1325,9 @@ table.data thead .col-csb {
   color: var(--teal-dark);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .donation-impact input[type="range"] {
@@ -1339,10 +1342,51 @@ table.data thead .col-csb {
 .donation-impact__limits {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 0.5rem;
   color: var(--ink-light);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+}
+
+.donation-impact__limits button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--teal-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.donation-impact__custom:not([hidden]) {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.donation-impact__custom input {
+  width: min(100%, 14rem);
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.donation-impact__custom p {
+  margin: 0;
+  color: var(--burgundy-dark);
+  font-size: 0.85rem;
+}
+
+.donation-impact__custom p:empty {
+  display: none;
 }
 
 .donation-impact__note {

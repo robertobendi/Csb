@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1e42cd3b6de1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8793cc48abbd">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -79,8 +79,16 @@
                 <label for="donation-amount">Esplora un importo</label>
                 <strong data-impact-value aria-hidden="true">25 €</strong>
               </div>
-              <input id="donation-amount" type="range" min="1" max="200" step="1" value="25" aria-describedby="donation-impact-note">
-              <div class="donation-impact__limits" aria-hidden="true"><span>1 €</span><span>200 €</span></div>
+              <input id="donation-amount" type="range" min="1" max="201" step="1" value="25" aria-describedby="donation-impact-note">
+              <div class="donation-impact__limits">
+                <span aria-hidden="true">1 €</span>
+                <button type="button" data-impact-custom-toggle aria-controls="donation-custom" aria-expanded="false">Altro importo</button>
+              </div>
+              <div class="donation-impact__custom" id="donation-custom" hidden>
+                <label for="donation-custom-amount">Importo in euro</label>
+                <input id="donation-custom-amount" type="text" inputmode="decimal" value="200" aria-describedby="donation-custom-error">
+                <p id="donation-custom-error" aria-live="polite"></p>
+              </div>
               <p class="donation-impact__note" id="donation-impact-note">Ogni importo contribuisce all’intero percorso. La cifra definitiva si sceglie su Nexi.</p>
               <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
                 <div class="donation-impact__panel is-current" data-impact-panel="1">
@@ -122,7 +130,7 @@
             </figure>
           </div>
         </section>
-        <script src="assets/js/donation-slider.js?v=9aeb2596f692" defer></script>
+        <script src="assets/js/donation-slider.js?v=1d6e53bf2cb1" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>

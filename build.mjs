@@ -1386,8 +1386,16 @@ PAGES["sostenici"] = chapterPage("sostenici", {
                 <label for="donation-amount">Esplora un importo</label>
                 <strong data-impact-value aria-hidden="true">25 €</strong>
               </div>
-              <input id="donation-amount" type="range" min="1" max="200" step="1" value="25" aria-describedby="donation-impact-note">
-              <div class="donation-impact__limits" aria-hidden="true"><span>1 €</span><span>200 €</span></div>
+              <input id="donation-amount" type="range" min="1" max="201" step="1" value="25" aria-describedby="donation-impact-note">
+              <div class="donation-impact__limits">
+                <span aria-hidden="true">1 €</span>
+                <button type="button" data-impact-custom-toggle aria-controls="donation-custom" aria-expanded="false">Altro importo</button>
+              </div>
+              <div class="donation-impact__custom" id="donation-custom" hidden>
+                <label for="donation-custom-amount">Importo in euro</label>
+                <input id="donation-custom-amount" type="text" inputmode="decimal" value="200" aria-describedby="donation-custom-error">
+                <p id="donation-custom-error" aria-live="polite"></p>
+              </div>
               <p class="donation-impact__note" id="donation-impact-note">Ogni importo contribuisce all’intero percorso. La cifra definitiva si sceglie su Nexi.</p>
               <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
 ${donationStages.map(({ from, title, text }, index) => `                <div class="donation-impact__panel${index === 0 ? " is-current" : ""}" data-impact-panel="${from}"${index === 0 ? "" : ' aria-hidden="true"'}>
