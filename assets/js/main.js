@@ -62,6 +62,24 @@
     return parts.join(",");
   };
 
+  var donationExample = document.querySelector("[data-donation-example]");
+  if (donationExample) {
+    var donationAmount = donationExample.querySelector("input");
+    var donationValue = donationExample.querySelector("[data-donation-value]");
+    var donationCount = donationExample.querySelector("[data-donation-count]");
+    var pathCost = Number(donationExample.getAttribute("data-path-cost"));
+    var updateDonationExample = function () {
+      var amount = donationAmount.valueAsNumber;
+      donationValue.textContent = formatNumber(amount, 0) + " €";
+      donationAmount.setAttribute("aria-valuetext", donationValue.textContent);
+      donationCount.textContent = formatNumber(Math.ceil(pathCost / amount), 0);
+    };
+
+    updateDonationExample();
+    donationAmount.addEventListener("input", updateDonationExample);
+    donationExample.hidden = false;
+  }
+
   var animateCounter = function (el) {
     var target = parseFloat(el.getAttribute("data-value"));
     var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);

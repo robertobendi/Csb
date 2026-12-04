@@ -18,6 +18,7 @@ const SITE = {
   phone: "+39 393 119 4453",
   phoneHref: "+393931194453",
   iban: "IT45Z0303203203010001207192",
+  donationUrl: "https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8",
 };
 
 // Per aggiungere un video basta aggiungere una voce: compare in "News e video"
@@ -426,7 +427,7 @@ ${header("", true)}
             <h1 class="reveal" style="--delay:60ms">Oltre ogni <em>barriera</em>.</h1>
             <p class="hero__sub reveal" style="--delay:120ms">Perché nessuna disabilità sia una barriera alla cura. Rendiamo possibili le cure odontoiatriche e chirurgiche per chi non può comunicare o collaborare con il medico: in un ambiente sensoriale su misura, in sedazione endovenosa profonda, senza ricovero.</p>
             <div class="hero__actions reveal" style="--delay:180ms">
-              <a class="btn btn--solid" href="sostenici.html">Dona ora <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn--solid" href="sostenici.html#dona-con-carta">Dona ora <span class="btn__arrow" aria-hidden="true">→</span></a>
               <a class="btn btn--ghost" href="diventa-socio.html">Diventa socio</a>
             </div>
             <div class="hero__meta reveal" style="--delay:240ms">
@@ -559,11 +560,11 @@ ${CHAPTERS.slice(0, 6).map(
             <p>Entra nell’associazione e condividi il progetto di una cura senza barriere. La quota associativa è di 100 € per anno solare.</p>
             <span class="way__more">Fai domanda <span aria-hidden="true">→</span></span>
           </a>
-          <a class="way reveal" style="--delay:120ms" href="sostenici.html#bonifico">
+          <a class="way reveal" style="--delay:120ms" href="sostenici.html#dona-con-carta">
             <span class="way__tag">Detraibile al 30%</span>
             <h3>Fai una donazione</h3>
-            <p>Con un bonifico all’associazione. Con 4.000 € si finanzia un percorso completo, senza alcun costo per il paziente.</p>
-            <span class="way__more">Dati per il bonifico <span aria-hidden="true">→</span></span>
+            <p>Con carta o bonifico. Ogni contributo aiuta a garantire un percorso di cura senza alcun costo per il paziente.</p>
+            <span class="way__more">Come donare <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -591,7 +592,7 @@ ${CHAPTERS.slice(0, 6).map(
             <p>Dalla segnalazione al follow-up, senza alcun costo per il paziente e per la sua famiglia. Le donazioni sono detraibili al 30% fino a 30.000 € annui.</p>
           </div>
           <div class="actions">
-            <a class="btn btn--light" href="sostenici.html">Dona ora <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--light" href="sostenici.html#dona-con-carta">Dona ora <span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -1343,13 +1344,31 @@ PAGES["il-piano"] = chapterPage("il-piano", {
 PAGES["sostenici"] = chapterPage("sostenici", {
   title: "Sostienici — Chirurgia Senza Barriere APS",
   description:
-    "Come sostenere Chirurgia Senza Barriere APS: 5×1000 senza spendere nulla, bonifico detraibile al 30%, diventare socio. Con 4.000 € si finanzia un percorso completo. Proposta per imprese e fondazioni.",
+    "Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Con 4.000 € si finanzia un percorso di cura completo.",
   active: "sostenici",
   num: "07",
   heading: "Ogni gesto conta.",
-  lede: "Donare significa sostenere il diritto alle cure per tutti. Puoi aiutarci con il 5×1000, che non ti costa nulla, con un bonifico oppure diventando socio. Niente registrazioni, niente da scaricare.",
+  lede: "Donare significa sostenere il diritto alle cure per tutti. Puoi aiutarci con una donazione con carta, con un bonifico, con il 5×1000 o diventando socio.",
   body: `    <section class="section section--tight">
       <div class="container">
+        <section class="donation-feature" id="dona-con-carta" aria-labelledby="donation-heading">
+          <div class="donation-feature__body">
+            <span class="eyebrow eyebrow--teal">Dona con carta</span>
+            <h2 id="donation-heading">Le cure diventano possibili insieme.</h2>
+            <p>La tua donazione aiuta le persone con disabilità ad accedere a cure odontoiatriche e chirurgiche, in un ambiente pensato per loro. Il percorso è gratuito per il paziente e la sua famiglia.</p>
+            <div class="donation-example" data-donation-example data-path-cost="4000" hidden>
+              <label for="donation-amount">Prova un importo</label>
+              <input id="donation-amount" type="range" min="10" max="100" step="5" value="25">
+              <span data-donation-value aria-hidden="true"></span>
+              <p aria-live="polite" aria-atomic="true">Con <strong data-donation-count></strong> donazioni uguali si copre un percorso di cura da <strong>4.000 €</strong>.</p>
+            </div>
+            <a class="btn btn--solid" href="${SITE.donationUrl}">Dona ora con Nexi</a>
+            <p class="donation-feature__note">Scegli l’importo della donazione sulla pagina Nexi.</p>
+          </div>
+          <div class="donation-feature__photo">
+            <img src="assets/img/foto-sorriso.jpg" width="1500" height="1120" alt="Una bambina sorride guardando la persona che le sta accanto" decoding="async">
+          </div>
+        </section>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
@@ -1390,7 +1409,7 @@ PAGES["sostenici"] = chapterPage("sostenici", {
           </article>
         </div>
         <div class="donate-help reveal">
-          <p>Le donazioni online con carta saranno attivate a breve. <strong>Hai bisogno di una mano?</strong> Scrivici o chiamaci al <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>: ti guidiamo passo per passo.</p>
+          <p><strong>Hai bisogno di una mano?</strong> Scrivici o chiamaci al <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>: ti guidiamo passo per passo.</p>
           <a class="btn btn--solid" href="mailto:${SITE.email}?subject=Chirurgia%20Senza%20Barriere%20%E2%80%94%20voglio%20donare">Scrivi all’associazione <span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
