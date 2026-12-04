@@ -171,6 +171,16 @@ h4 {
   text-wrap: balance;
 }
 
+em,
+cite,
+address {
+  font-style: normal;
+}
+
+.prose em {
+  font-weight: 550;
+}
+
 p {
   margin: 0 0 1.05em;
   text-wrap: pretty;
@@ -446,8 +456,6 @@ strong {
   font-family: var(--display);
   font-size: clamp(1.3rem, 1rem + 1.6vw, 1.95rem);
   line-height: 1.28;
-  font-style: italic;
-  font-variation-settings: "SOFT" 80, "WONK" 1;
   color: var(--ink);
   max-width: 36ch;
 }
@@ -703,8 +711,6 @@ strong {
 }
 
 .hero h1 em {
-  font-style: italic;
-  font-variation-settings: "SOFT" 90, "WONK" 1;
   color: var(--gold);
 }
 
@@ -1827,7 +1833,6 @@ table.data thead .col-csb {
 }
 
 .contact-card address {
-  font-style: normal;
   display: grid;
   gap: 1rem;
   align-content: start;
@@ -2307,11 +2312,8 @@ table.data thead .col-csb {
 
 .voice blockquote {
   margin: 0;
-  font-family: var(--display);
   font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.14rem);
   line-height: 1.5;
-  font-style: italic;
-  font-variation-settings: "SOFT" 80;
   color: var(--ink);
 }
 
@@ -2531,7 +2533,6 @@ table.data thead .col-csb {
   border-left: 3px solid var(--teal);
   border-radius: var(--radius);
   font-family: var(--display);
-  font-style: italic;
   font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem);
   line-height: 1.4;
 }
@@ -2541,7 +2542,6 @@ table.data thead .col-csb {
   display: block;
   margin-top: 0.75rem;
   font-family: var(--body);
-  font-style: normal;
   font-size: 0.8rem;
   color: var(--ink-light);
 }
@@ -2888,7 +2888,6 @@ table.data thead .col-csb {
 /* ---------- footer ---------- */
 .footer-motto {
   font-family: var(--display);
-  font-style: italic;
   font-size: 1.25rem !important;
   color: #fff !important;
 }

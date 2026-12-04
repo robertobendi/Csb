@@ -138,9 +138,7 @@ const dotBand = (file, pos = "center") =>
   `<div class="dot-band" aria-hidden="true"><img src="assets/img/${file}" alt="" style="object-position:center ${pos}"></div>`;
 
 function head({ title, description, hero = false, path = "", jsonLd = "" }) {
-  const stylesheet = ["", "il-piano.html", "sostenici.html"].includes(path)
-    ? versionedAsset("assets/css/styles.css")
-    : "assets/css/styles.css";
+  const stylesheet = versionedAsset("assets/css/styles.css");
   return `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -161,7 +159,7 @@ function head({ title, description, hero = false, path = "", jsonLd = "" }) {
   <link rel="apple-touch-icon" href="assets/img/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${stylesheet}">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
