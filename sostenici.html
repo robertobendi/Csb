@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=05650bab241f">
+  <link rel="stylesheet" href="assets/css/styles.css?v=be255f34fab3">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -75,13 +75,14 @@
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
             <div class="donation-impact" data-donation-slider hidden>
-              <label for="donation-stage">Scopri il percorso che sostieni</label>
-              <input id="donation-stage" type="range" min="0" max="2" step="1" value="0">
+              <label for="donation-stage">Esplora importi e tappe del percorso</label>
+              <input id="donation-stage" type="range" min="0" max="2" step="1" value="0" aria-describedby="donation-impact-note">
               <div class="donation-impact__steps" aria-hidden="true">
-                <span data-impact-step class="is-current">Prima</span>
-                <span data-impact-step>Durante</span>
-                <span data-impact-step>Dopo</span>
+                <span data-impact-step class="is-current">25 €</span>
+                <span data-impact-step>50 €</span>
+                <span data-impact-step>100 €</span>
               </div>
+              <p class="donation-impact__note" id="donation-impact-note">Gli importi sono esempi. Ogni donazione sostiene l’intero percorso di cura.</p>
               <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
                 <div class="donation-impact__panel is-current" data-impact-panel>
                   <h3>Preparare la visita</h3>
@@ -122,7 +123,7 @@
             </figure>
           </div>
         </section>
-        <script src="assets/js/donation-slider.js?v=c4ca5cae735f" defer></script>
+        <script src="assets/js/donation-slider.js?v=fce77166c69c" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>

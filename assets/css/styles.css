@@ -1326,14 +1326,22 @@ table.data thead .col-csb {
 .donation-impact__steps {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.5rem;
   color: var(--ink-light);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .donation-impact__steps .is-current {
   color: var(--teal-dark);
   font-weight: 700;
+}
+
+.donation-impact__note {
+  margin-bottom: 0.8rem;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .donation-impact__panels {

@@ -6,7 +6,7 @@ const impactPhotos = document.querySelectorAll("[data-impact-photo]");
 
 function renderDonationImpact() {
   const selected = impactStage.valueAsNumber;
-  impactStage.setAttribute("aria-valuetext", impactPanels[selected].querySelector("h3").textContent);
+  impactStage.setAttribute("aria-valuetext", impactSteps[selected].textContent);
 
   impactPanels.forEach((panel, index) => {
     const current = index === selected;
