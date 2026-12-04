@@ -1,20 +1,21 @@
 const donationSlider = document.querySelector("[data-donation-slider]");
 const donationAmount = donationSlider.querySelector("#donation-amount");
 const donationValue = donationSlider.querySelector("[data-donation-value]");
-const donationCount = donationSlider.querySelector("[data-donation-count]");
+const donationTotal = donationSlider.querySelector("[data-donation-total]");
 const donationPhotos = [...document.querySelectorAll("[data-donation-photo-from]")];
-const pathCost = Number(donationSlider.dataset.pathCost);
+const exampleDonors = Number(donationSlider.dataset.exampleDonors);
+const formatEuros = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 function renderDonationExample() {
   const amount = donationAmount.valueAsNumber;
-  if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(pathCost) || pathCost <= 0) {
+  if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(exampleDonors) || exampleDonors <= 0) {
     return;
   }
 
   const amountLabel = `${amount} €`;
   donationValue.textContent = amountLabel;
   donationAmount.setAttribute("aria-valuetext", amountLabel);
-  donationCount.textContent = Math.ceil(pathCost / amount);
+  donationTotal.textContent = `${formatEuros.format(amount * exampleDonors)} €`;
 
   const activePhoto = donationPhotos.filter((photo) => Number(photo.dataset.donationPhotoFrom) <= amount).pop();
   donationPhotos.forEach((photo) => {

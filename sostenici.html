@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1e01f9181882">
+  <link rel="stylesheet" href="assets/css/styles.css?v=f2416184c303">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -74,17 +74,23 @@
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
-            <div class="donation-example" data-donation-slider data-path-cost="4000" hidden>
+            <div class="donation-example" data-donation-slider data-example-donors="10" hidden>
               <div class="donation-example__amount">
-                <label for="donation-amount">Immagina una donazione di</label>
+                <label for="donation-amount">Simula una donazione</label>
                 <strong data-donation-value aria-hidden="true"></strong>
               </div>
               <input id="donation-amount" type="range" min="5" max="100" step="5" value="25">
-              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true"><strong data-donation-count></strong> donazioni di questo importo</p>
-              <p class="donation-example__note">Per raggiungere la <a href="il-piano.html#costo-percorso">stima di 4.000 €</a> per un percorso di cura.</p>
+              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">Il totale di 10 donazioni come questa <strong data-donation-total></strong></p>
             </div>
             <a class="btn btn--solid" href="https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8">Dona ora con Nexi</a>
             <p class="donation-feature__note">Su Nexi scegli tu l’importo, a partire da 1 €.</p>
+            <details class="donation-qr">
+              <summary>Mostra il QR Nexi</summary>
+              <p>Inquadralo con la fotocamera del telefono.</p>
+              <div class="donation-qr__code">
+                <img src="assets/img/qr-donazioni-nexi.png" width="600" height="694" alt="Codice QR Nexi per donare a Chirurgia Senza Barriere" loading="lazy" decoding="async">
+              </div>
+            </details>
           </div>
           <div class="donation-feature__photos">
             <figure class="donation-feature__photo is-current" data-donation-photo-from="5">
@@ -101,7 +107,7 @@
             </figure>
           </div>
         </section>
-        <script src="assets/js/donation-slider.js?v=c34b08a319e1" defer></script>
+        <script src="assets/js/donation-slider.js?v=125844c65394" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
@@ -168,11 +174,7 @@
           <h2>Nessun paziente paga. Pagano le donazioni.</h2>
           <p>Ogni contributo ci aiuta a sostenere cure gratuite per chi vive una condizione di maggiore fragilità socioeconomica, e a trasformare un progetto scientifico in un modello di cura che potrà essere adottato anche altrove.</p>
         </div>
-        <div class="stats reveal">
-          <div class="stat">
-            <div class="stat__value"><span data-counter data-value="4000">4.000</span>&nbsp;€</div>
-            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
-          </div>
+        <div class="stats stats--three reveal">
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
             <div class="stat__label">a carico del paziente e della famiglia</div>

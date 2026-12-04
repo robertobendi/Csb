@@ -26,8 +26,7 @@ const SITE = {
   donationUrl: "https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8",
 };
 
-const donationPathCost = 4000;
-const donationPathCostLabel = donationPathCost.toLocaleString("it-IT", { useGrouping: "always" });
+const exampleDonors = 10;
 
 // Per aggiungere un video basta aggiungere una voce: compare in "News e video"
 // (il più recente per primo). `drive` è l'ID del file Google Drive, condiviso
@@ -141,6 +140,9 @@ const dotBand = (file, pos = "center") =>
   `<div class="dot-band" aria-hidden="true"><img src="assets/img/${file}" alt="" style="object-position:center ${pos}"></div>`;
 
 function head({ title, description, hero = false, path = "", jsonLd = "" }) {
+  const stylesheet = ["", "il-piano.html", "sostenici.html"].includes(path)
+    ? versionedAsset("assets/css/styles.css")
+    : "assets/css/styles.css";
   return `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -162,7 +164,7 @@ function head({ title, description, hero = false, path = "", jsonLd = "" }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${path === "sostenici.html" ? versionedAsset("assets/css/styles.css") : "assets/css/styles.css"}">
+  <link rel="stylesheet" href="${stylesheet}">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -446,7 +448,7 @@ ${header("", true)}
           </div>
         </div>
 
-        <div class="stats reveal">
+        <div class="stats stats--three reveal">
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="150">150</span></div>
             <div class="stat__label">percorsi di cura gratuiti entro il 2028</div>
@@ -454,10 +456,6 @@ ${header("", true)}
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
             <div class="stat__label">a carico del paziente e della famiglia, in ogni fase</div>
-          </div>
-          <div class="stat">
-            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
-            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="1">1</span>&nbsp;giorno</div>
@@ -596,8 +594,8 @@ ${CHAPTERS.slice(0, 6).map(
       <div class="container">
         <div class="cta-band reveal">
           <div>
-            <h2>Il costo stimato di un percorso completo è di ${donationPathCostLabel} €.</h2>
-            <p>Dalla segnalazione al follow-up, senza alcun costo per il paziente e per la sua famiglia. Le donazioni sono detraibili al 30% fino a 30.000 € annui.</p>
+            <h2>Aiuta una persona ad accedere alle cure.</h2>
+            <p>La tua donazione sostiene percorsi gratuiti per le persone con disabilità, dalla prima valutazione ai controlli dopo l’intervento.</p>
           </div>
           <div class="actions">
             <a class="btn btn--light" href="sostenici.html#dona-con-carta">Dona ora <span class="btn__arrow" aria-hidden="true">→</span></a>
@@ -1322,12 +1320,12 @@ PAGES["il-piano"] = chapterPage("il-piano", {
           </div>
           <div class="prose reveal" style="--delay:80ms">
             <p>Uno studio scientifico ha tempi che vanno rispettati. Per questo il contributo di imprese, fondazioni e grandi donatori è decisivo: un impegno può essere assunto con mesi di anticipo e su base pluriennale, e permette di programmare gli interventi invece di inseguire le risorse.</p>
-            <p id="costo-percorso">Ogni percorso finanziato è una persona che riceve una cura completa e, insieme, un caso che entra nella casistica dello studio. Il piano del progetto stima ${donationPathCostLabel} euro per un percorso completo.</p>
+            <p>Ogni percorso finanziato è una persona che riceve una cura completa e, insieme, un caso che entra nella casistica dello studio.</p>
             <p><a class="text-link" href="sostenici.html#imprese">La proposta per imprese e fondazioni →</a></p>
           </div>
         </div>
 
-        <div class="stats reveal" style="margin-top:clamp(2.25rem,4vw,3rem)">
+        <div class="stats stats--three reveal" style="margin-top:clamp(2.25rem,4vw,3rem)">
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="150">150</span></div>
             <div class="stat__label">percorsi gratuiti cumulati entro il 2028</div>
@@ -1335,10 +1333,6 @@ PAGES["il-piano"] = chapterPage("il-piano", {
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="3">3</span>&nbsp;anni</div>
             <div class="stat__label">costruire, validare, dimostrare</div>
-          </div>
-          <div class="stat">
-            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
-            <div class="stat__label">costo stimato di un percorso completo</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
@@ -1370,17 +1364,23 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
-            <div class="donation-example" data-donation-slider data-path-cost="${donationPathCost}" hidden>
+            <div class="donation-example" data-donation-slider data-example-donors="${exampleDonors}" hidden>
               <div class="donation-example__amount">
-                <label for="donation-amount">Immagina una donazione di</label>
+                <label for="donation-amount">Simula una donazione</label>
                 <strong data-donation-value aria-hidden="true"></strong>
               </div>
               <input id="donation-amount" type="range" min="5" max="100" step="5" value="25">
-              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true"><strong data-donation-count></strong> donazioni di questo importo</p>
-              <p class="donation-example__note">Per raggiungere la <a href="il-piano.html#costo-percorso">stima di ${donationPathCostLabel} €</a> per un percorso di cura.</p>
+              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">Il totale di ${exampleDonors} donazioni come questa <strong data-donation-total></strong></p>
             </div>
             <a class="btn btn--solid" href="${SITE.donationUrl}">Dona ora con Nexi</a>
             <p class="donation-feature__note">Su Nexi scegli tu l’importo, a partire da 1 €.</p>
+            <details class="donation-qr">
+              <summary>Mostra il QR Nexi</summary>
+              <p>Inquadralo con la fotocamera del telefono.</p>
+              <div class="donation-qr__code">
+                <img src="assets/img/qr-donazioni-nexi.png" width="600" height="694" alt="Codice QR Nexi per donare a Chirurgia Senza Barriere" loading="lazy" decoding="async">
+              </div>
+            </details>
           </div>
           <div class="donation-feature__photos">
 ${donationExamples.map(({ from, image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-donation-photo-from="${from}"${index === 0 ? "" : ' aria-hidden="true"'}>
@@ -1456,11 +1456,7 @@ ${donationExamples.map(({ from, image, alt, caption }, index) => `            <f
           <h2>Nessun paziente paga. Pagano le donazioni.</h2>
           <p>Ogni contributo ci aiuta a sostenere cure gratuite per chi vive una condizione di maggiore fragilità socioeconomica, e a trasformare un progetto scientifico in un modello di cura che potrà essere adottato anche altrove.</p>
         </div>
-        <div class="stats reveal">
-          <div class="stat">
-            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
-            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
-          </div>
+        <div class="stats stats--three reveal">
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
             <div class="stat__label">a carico del paziente e della famiglia</div>
