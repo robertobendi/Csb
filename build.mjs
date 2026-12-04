@@ -1341,7 +1341,7 @@ PAGES["il-piano"] = chapterPage("il-piano", {
 
 const donationStages = [
   {
-    amount: 25,
+    from: 1,
     title: "Preparare la visita",
     text: "L’équipe ascolta la persona e chi la accompagna, raccoglie le sue esigenze sensoriali e, quando possibile, le fa conoscere l’ambiente prima della visita.",
     image: "foto-mani.jpg",
@@ -1349,7 +1349,7 @@ const donationStages = [
     caption: "Il tempo di ascoltare",
   },
   {
-    amount: 50,
+    from: 50,
     title: "Accedere alle cure",
     text: "L’équipe adatta l’ambiente e il percorso alle esigenze della persona, così può ricevere cure odontoiatriche o chirurgiche senza ricovero.",
     image: "foto-team.jpg",
@@ -1357,7 +1357,7 @@ const donationStages = [
     caption: "Una squadra per la cura",
   },
   {
-    amount: 100,
+    from: 100,
     title: "Essere seguiti dopo la cura",
     text: "Dopo l’intervento, l’équipe verifica l’esito delle cure, raccoglie il riscontro di chi ha accompagnato la persona e programma i controlli.",
     image: "foto-sorriso.jpg",
@@ -1382,14 +1382,15 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
             <div class="donation-impact" data-donation-slider hidden>
-              <label for="donation-stage">Esplora importi e tappe del percorso</label>
-              <input id="donation-stage" type="range" min="0" max="${donationStages.length - 1}" step="1" value="0" aria-describedby="donation-impact-note">
-              <div class="donation-impact__steps" aria-hidden="true">
-${donationStages.map(({ amount }, index) => `                <span data-impact-step${index === 0 ? ' class="is-current"' : ""}>${amount} €</span>`).join("\n")}
+              <div class="donation-impact__amount">
+                <label for="donation-amount">Esplora un importo</label>
+                <strong data-impact-value aria-hidden="true">25 €</strong>
               </div>
-              <p class="donation-impact__note" id="donation-impact-note">Gli importi sono esempi. Ogni donazione sostiene l’intero percorso di cura.</p>
+              <input id="donation-amount" type="range" min="1" max="200" step="1" value="25" aria-describedby="donation-impact-note">
+              <div class="donation-impact__limits" aria-hidden="true"><span>1 €</span><span>200 €</span></div>
+              <p class="donation-impact__note" id="donation-impact-note">Ogni importo contribuisce all’intero percorso. La cifra definitiva si sceglie su Nexi.</p>
               <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
-${donationStages.map(({ title, text }, index) => `                <div class="donation-impact__panel${index === 0 ? " is-current" : ""}" data-impact-panel${index === 0 ? "" : ' aria-hidden="true"'}>
+${donationStages.map(({ from, title, text }, index) => `                <div class="donation-impact__panel${index === 0 ? " is-current" : ""}" data-impact-panel="${from}"${index === 0 ? "" : ' aria-hidden="true"'}>
                   <h3>${title}</h3>
                   <p>${text}</p>
                 </div>`).join("\n")}

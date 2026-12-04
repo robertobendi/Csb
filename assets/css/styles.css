@@ -1314,6 +1314,19 @@ table.data thead .col-csb {
   font-weight: 650;
 }
 
+.donation-impact__amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.donation-impact__amount strong {
+  color: var(--teal-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .donation-impact input[type="range"] {
   display: block;
   width: 100%;
@@ -1323,18 +1336,13 @@ table.data thead .col-csb {
   cursor: pointer;
 }
 
-.donation-impact__steps {
+.donation-impact__limits {
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.5rem;
   color: var(--ink-light);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-}
-
-.donation-impact__steps .is-current {
-  color: var(--teal-dark);
-  font-weight: 700;
 }
 
 .donation-impact__note {

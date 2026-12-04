@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=be255f34fab3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1e42cd3b6de1">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -75,24 +75,23 @@
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
             <div class="donation-impact" data-donation-slider hidden>
-              <label for="donation-stage">Esplora importi e tappe del percorso</label>
-              <input id="donation-stage" type="range" min="0" max="2" step="1" value="0" aria-describedby="donation-impact-note">
-              <div class="donation-impact__steps" aria-hidden="true">
-                <span data-impact-step class="is-current">25 €</span>
-                <span data-impact-step>50 €</span>
-                <span data-impact-step>100 €</span>
+              <div class="donation-impact__amount">
+                <label for="donation-amount">Esplora un importo</label>
+                <strong data-impact-value aria-hidden="true">25 €</strong>
               </div>
-              <p class="donation-impact__note" id="donation-impact-note">Gli importi sono esempi. Ogni donazione sostiene l’intero percorso di cura.</p>
+              <input id="donation-amount" type="range" min="1" max="200" step="1" value="25" aria-describedby="donation-impact-note">
+              <div class="donation-impact__limits" aria-hidden="true"><span>1 €</span><span>200 €</span></div>
+              <p class="donation-impact__note" id="donation-impact-note">Ogni importo contribuisce all’intero percorso. La cifra definitiva si sceglie su Nexi.</p>
               <div class="donation-impact__panels" aria-live="polite" aria-atomic="true">
-                <div class="donation-impact__panel is-current" data-impact-panel>
+                <div class="donation-impact__panel is-current" data-impact-panel="1">
                   <h3>Preparare la visita</h3>
                   <p>L’équipe ascolta la persona e chi la accompagna, raccoglie le sue esigenze sensoriali e, quando possibile, le fa conoscere l’ambiente prima della visita.</p>
                 </div>
-                <div class="donation-impact__panel" data-impact-panel aria-hidden="true">
+                <div class="donation-impact__panel" data-impact-panel="50" aria-hidden="true">
                   <h3>Accedere alle cure</h3>
                   <p>L’équipe adatta l’ambiente e il percorso alle esigenze della persona, così può ricevere cure odontoiatriche o chirurgiche senza ricovero.</p>
                 </div>
-                <div class="donation-impact__panel" data-impact-panel aria-hidden="true">
+                <div class="donation-impact__panel" data-impact-panel="100" aria-hidden="true">
                   <h3>Essere seguiti dopo la cura</h3>
                   <p>Dopo l’intervento, l’équipe verifica l’esito delle cure, raccoglie il riscontro di chi ha accompagnato la persona e programma i controlli.</p>
                 </div>
@@ -123,7 +122,7 @@
             </figure>
           </div>
         </section>
-        <script src="assets/js/donation-slider.js?v=fce77166c69c" defer></script>
+        <script src="assets/js/donation-slider.js?v=9aeb2596f692" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
