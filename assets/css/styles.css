@@ -1300,80 +1300,41 @@ table.data thead .col-csb {
   border-block: 1px solid var(--border);
 }
 
-.donation-example fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.donation-example legend {
-  padding: 0;
+.donation-example__amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
   font-weight: 650;
 }
 
-.donation-example__choices {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.4rem;
-  margin-top: 0.6rem;
-}
-
-.donation-example__choices label {
-  position: relative;
-}
-
-.donation-example__choices input {
-  position: absolute;
-  opacity: 0;
-}
-
-.donation-example__choices span {
-  display: grid;
-  min-height: 44px;
-  place-items: center;
-  padding: 0.25rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
+.donation-example__amount strong {
+  flex: 0 0 5ch;
   color: var(--teal-dark);
-  cursor: pointer;
-  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.donation-example__choices input:checked + span {
-  background: var(--teal-dark);
-  border-color: var(--teal-dark);
-  color: white;
-}
-
-.donation-example__choices input:focus-visible + span {
-  outline: 2px solid var(--burgundy);
-  outline-offset: 2px;
+.donation-example input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--teal-dark);
+  cursor: pointer;
 }
 
 .donation-example__calculation {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.55em;
-  margin: 0.75rem 0 0.2rem;
+  margin: 0.15rem 0 0.2rem;
   color: var(--teal-dark);
   font-size: clamp(0.95rem, 0.88rem + 0.45vw, 1.2rem);
   font-variant-numeric: tabular-nums;
 }
 
-.donation-example__calculation span {
-  white-space: nowrap;
-}
-
-.donation-example__calculation strong[data-donation-count],
-.donation-example__calculation strong[data-donation-value] {
+.donation-example__calculation strong {
   display: inline-block;
   min-width: 3ch;
-}
-
-.donation-example__calculation strong[data-donation-value] {
-  min-width: 5ch;
 }
 
 .donation-example__note,

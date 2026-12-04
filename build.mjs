@@ -1,11 +1,16 @@
 // Generatore statico del sito Chirurgia Senza Barriere APS.
 // Nessuna dipendenza: eseguire `node build.mjs` per rigenerare le pagine HTML.
 
-import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = dirname(fileURLToPath(import.meta.url));
+const versionedAsset = (path) => {
+  const version = createHash("sha256").update(readFileSync(join(root, path))).digest("hex").slice(0, 12);
+  return `${path}?v=${version}`;
+};
 
 const SITE = {
   name: "Chirurgia Senza Barriere APS",
@@ -157,7 +162,7 @@ function head({ title, description, hero = false, path = "", jsonLd = "" }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Hanken+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="${path === "sostenici.html" ? versionedAsset("assets/css/styles.css") : "assets/css/styles.css"}">
   <script>try{if(localStorage.getItem("csb-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}</script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -1345,9 +1350,9 @@ PAGES["il-piano"] = chapterPage("il-piano", {
 });
 
 const donationExamples = [
-  { amount: 25, image: "foto-sorriso.jpg", alt: "Una bambina sorride alla persona accanto a lei", caption: "La persona al centro" },
-  { amount: 50, image: "foto-mani.jpg", alt: "Un medico tiene la mano di una persona", caption: "Il tempo di prendersi cura" },
-  { amount: 100, image: "foto-team.jpg", alt: "Operatori sanitari si abbracciano in sala operatoria", caption: "La cura è un lavoro di squadra" },
+  { from: 5, image: "foto-sorriso.jpg", alt: "Una bambina sorride alla persona accanto a lei", caption: "La persona al centro" },
+  { from: 40, image: "foto-mani.jpg", alt: "Un medico tiene la mano di una persona", caption: "Il tempo di prendersi cura" },
+  { from: 75, image: "foto-team.jpg", alt: "Operatori sanitari si abbracciano in sala operatoria", caption: "La cura è un lavoro di squadra" },
 ];
 
 PAGES["sostenici"] = chapterPage("sostenici", {
@@ -1365,33 +1370,26 @@ PAGES["sostenici"] = chapterPage("sostenici", {
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
             <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
             <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
-            <div class="donation-example" data-donation-example data-path-cost="${donationPathCost}" hidden>
-              <fieldset>
-                <legend>Quanto possiamo fare insieme?</legend>
-                <div class="donation-example__choices">
-${donationExamples.map(({ amount }, index) => `                  <label>
-                    <input type="radio" name="donation-amount" value="${amount}"${index === 0 ? " checked" : ""}>
-                    <span>${amount} €</span>
-                  </label>`).join("\n")}
-                </div>
-              </fieldset>
-              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">
-                <span><strong data-donation-count></strong> donazioni</span>
-                <span>× <strong data-donation-value></strong></span>
-                <span>= <strong>${donationPathCostLabel} €</strong></span>
-              </p>
-              <p class="donation-example__note">Un esempio basato sulla <a href="il-piano.html#costo-percorso">stima di progetto</a> per un percorso completo.</p>
+            <div class="donation-example" data-donation-slider data-path-cost="${donationPathCost}" hidden>
+              <div class="donation-example__amount">
+                <label for="donation-amount">Immagina una donazione di</label>
+                <strong data-donation-value aria-hidden="true"></strong>
+              </div>
+              <input id="donation-amount" type="range" min="5" max="100" step="5" value="25">
+              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true"><strong data-donation-count></strong> donazioni di questo importo</p>
+              <p class="donation-example__note">Per raggiungere la <a href="il-piano.html#costo-percorso">stima di ${donationPathCostLabel} €</a> per un percorso di cura.</p>
             </div>
             <a class="btn btn--solid" href="${SITE.donationUrl}">Dona ora con Nexi</a>
-            <p class="donation-feature__note">Scegli l’importo della donazione sulla pagina Nexi.</p>
+            <p class="donation-feature__note">Su Nexi scegli tu l’importo, a partire da 1 €.</p>
           </div>
           <div class="donation-feature__photos">
-${donationExamples.map(({ amount, image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-donation-photo="${amount}"${index === 0 ? "" : ' aria-hidden="true"'}>
+${donationExamples.map(({ from, image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-donation-photo-from="${from}"${index === 0 ? "" : ' aria-hidden="true"'}>
               <img src="assets/img/${image}" alt="${alt}" decoding="async">
               <figcaption>${caption}</figcaption>
             </figure>`).join("\n")}
           </div>
         </section>
+        <script src="${versionedAsset("assets/js/donation-slider.js")}" defer></script>
         <div class="donate">
           <article class="donate-card donate-card--feature reveal" id="cinque-per-mille">
             <span class="donate-card__tag">Il più semplice · non costa nulla</span>
