@@ -21,6 +21,9 @@ const SITE = {
   donationUrl: "https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8",
 };
 
+const donationPathCost = 4000;
+const donationPathCostLabel = donationPathCost.toLocaleString("it-IT", { useGrouping: "always" });
+
 // Per aggiungere un video basta aggiungere una voce: compare in "News e video"
 // (il più recente per primo). `drive` è l'ID del file Google Drive, condiviso
 // come "chiunque abbia il link".
@@ -448,8 +451,8 @@ ${header("", true)}
             <div class="stat__label">a carico del paziente e della famiglia, in ogni fase</div>
           </div>
           <div class="stat">
-            <div class="stat__value"><span data-counter data-value="4000">4.000</span>&nbsp;€</div>
-            <div class="stat__label">finanziano un percorso completo, dalla segnalazione al follow-up</div>
+            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
+            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="1">1</span>&nbsp;giorno</div>
@@ -588,7 +591,7 @@ ${CHAPTERS.slice(0, 6).map(
       <div class="container">
         <div class="cta-band reveal">
           <div>
-            <h2>Con 4.000 € si finanzia un percorso completo.</h2>
+            <h2>Il costo stimato di un percorso completo è di ${donationPathCostLabel} €.</h2>
             <p>Dalla segnalazione al follow-up, senza alcun costo per il paziente e per la sua famiglia. Le donazioni sono detraibili al 30% fino a 30.000 € annui.</p>
           </div>
           <div class="actions">
@@ -1314,7 +1317,7 @@ PAGES["il-piano"] = chapterPage("il-piano", {
           </div>
           <div class="prose reveal" style="--delay:80ms">
             <p>Uno studio scientifico ha tempi che vanno rispettati. Per questo il contributo di imprese, fondazioni e grandi donatori è decisivo: un impegno può essere assunto con mesi di anticipo e su base pluriennale, e permette di programmare gli interventi invece di inseguire le risorse.</p>
-            <p>Ogni percorso finanziato è una persona che riceve una cura completa e, insieme, un caso che entra nella casistica dello studio. Con 4.000 euro si finanzia un percorso completo.</p>
+            <p id="costo-percorso">Ogni percorso finanziato è una persona che riceve una cura completa e, insieme, un caso che entra nella casistica dello studio. Il piano del progetto stima ${donationPathCostLabel} euro per un percorso completo.</p>
             <p><a class="text-link" href="sostenici.html#imprese">La proposta per imprese e fondazioni →</a></p>
           </div>
         </div>
@@ -1329,8 +1332,8 @@ PAGES["il-piano"] = chapterPage("il-piano", {
             <div class="stat__label">costruire, validare, dimostrare</div>
           </div>
           <div class="stat">
-            <div class="stat__value"><span data-counter data-value="4000">4.000</span>&nbsp;€</div>
-            <div class="stat__label">finanziano un percorso completo</div>
+            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
+            <div class="stat__label">costo stimato di un percorso completo</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>
@@ -1341,10 +1344,16 @@ PAGES["il-piano"] = chapterPage("il-piano", {
     </section>`,
 });
 
+const donationExamples = [
+  { amount: 25, image: "foto-sorriso.jpg", alt: "Una bambina sorride alla persona accanto a lei", caption: "La persona al centro" },
+  { amount: 50, image: "foto-mani.jpg", alt: "Un medico tiene la mano di una persona", caption: "Il tempo di prendersi cura" },
+  { amount: 100, image: "foto-team.jpg", alt: "Operatori sanitari si abbracciano in sala operatoria", caption: "La cura è un lavoro di squadra" },
+];
+
 PAGES["sostenici"] = chapterPage("sostenici", {
   title: "Sostienici — Chirurgia Senza Barriere APS",
   description:
-    "Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Con 4.000 € si finanzia un percorso di cura completo.",
+    "Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Ogni contributo aiuta a rendere accessibili le cure.",
   active: "sostenici",
   num: "07",
   heading: "Ogni gesto conta.",
@@ -1354,19 +1363,33 @@ PAGES["sostenici"] = chapterPage("sostenici", {
         <section class="donation-feature" id="dona-con-carta" aria-labelledby="donation-heading">
           <div class="donation-feature__body">
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
-            <h2 id="donation-heading">Le cure diventano possibili insieme.</h2>
-            <p>La tua donazione aiuta le persone con disabilità ad accedere a cure odontoiatriche e chirurgiche, in un ambiente pensato per loro. Il percorso è gratuito per il paziente e la sua famiglia.</p>
-            <div class="donation-example" data-donation-example data-path-cost="4000" hidden>
-              <label for="donation-amount">Prova un importo</label>
-              <input id="donation-amount" type="range" min="10" max="100" step="5" value="25">
-              <span data-donation-value aria-hidden="true"></span>
-              <p aria-live="polite" aria-atomic="true">Con <strong data-donation-count></strong> donazioni uguali si copre un percorso di cura da <strong>4.000 €</strong>.</p>
+            <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
+            <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
+            <div class="donation-example" data-donation-example data-path-cost="${donationPathCost}" hidden>
+              <fieldset>
+                <legend>Quanto possiamo fare insieme?</legend>
+                <div class="donation-example__choices">
+${donationExamples.map(({ amount }, index) => `                  <label>
+                    <input type="radio" name="donation-amount" value="${amount}"${index === 0 ? " checked" : ""}>
+                    <span>${amount} €</span>
+                  </label>`).join("\n")}
+                </div>
+              </fieldset>
+              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">
+                <span><strong data-donation-count></strong> donazioni</span>
+                <span>× <strong data-donation-value></strong></span>
+                <span>= <strong>${donationPathCostLabel} €</strong></span>
+              </p>
+              <p class="donation-example__note">Un esempio basato sulla <a href="il-piano.html#costo-percorso">stima di progetto</a> per un percorso completo.</p>
             </div>
             <a class="btn btn--solid" href="${SITE.donationUrl}">Dona ora con Nexi</a>
             <p class="donation-feature__note">Scegli l’importo della donazione sulla pagina Nexi.</p>
           </div>
-          <div class="donation-feature__photo">
-            <img src="assets/img/foto-sorriso.jpg" width="1500" height="1120" alt="Una bambina sorride guardando la persona che le sta accanto" decoding="async">
+          <div class="donation-feature__photos">
+${donationExamples.map(({ amount, image, alt, caption }, index) => `            <figure class="donation-feature__photo${index === 0 ? " is-current" : ""}" data-donation-photo="${amount}"${index === 0 ? "" : ' aria-hidden="true"'}>
+              <img src="assets/img/${image}" alt="${alt}" decoding="async">
+              <figcaption>${caption}</figcaption>
+            </figure>`).join("\n")}
           </div>
         </section>
         <div class="donate">
@@ -1437,8 +1460,8 @@ PAGES["sostenici"] = chapterPage("sostenici", {
         </div>
         <div class="stats reveal">
           <div class="stat">
-            <div class="stat__value"><span data-counter data-value="4000">4.000</span>&nbsp;€</div>
-            <div class="stat__label">finanziano un percorso completo, dalla segnalazione al follow-up</div>
+            <div class="stat__value"><span data-counter data-value="${donationPathCost}">${donationPathCostLabel}</span>&nbsp;€</div>
+            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>

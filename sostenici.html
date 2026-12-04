@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sostienici — Chirurgia Senza Barriere APS</title>
-  <meta name="description" content="Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Con 4.000 € si finanzia un percorso di cura completo.">
+  <meta name="description" content="Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Ogni contributo aiuta a rendere accessibili le cure.">
   <meta name="theme-color" content="#77143d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chirurgia Senza Barriere APS">
   <meta property="og:title" content="Sostienici — Chirurgia Senza Barriere APS">
-  <meta property="og:description" content="Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Con 4.000 € si finanzia un percorso di cura completo.">
+  <meta property="og:description" content="Sostieni Chirurgia Senza Barriere APS con una donazione con carta, un bonifico o il 5×1000. Ogni contributo aiuta a rendere accessibili le cure.">
   <meta property="og:locale" content="it_IT">
   <meta property="og:image" content="https://www.chirurgiasenzabarriere.it/assets/img/snoezelen.jpg">
   <meta property="og:url" content="https://www.chirurgiasenzabarriere.it/sostenici.html">
@@ -72,19 +72,49 @@
         <section class="donation-feature" id="dona-con-carta" aria-labelledby="donation-heading">
           <div class="donation-feature__body">
             <span class="eyebrow eyebrow--teal">Dona con carta</span>
-            <h2 id="donation-heading">Le cure diventano possibili insieme.</h2>
-            <p>La tua donazione aiuta le persone con disabilità ad accedere a cure odontoiatriche e chirurgiche, in un ambiente pensato per loro. Il percorso è gratuito per il paziente e la sua famiglia.</p>
+            <h2 id="donation-heading">Insieme rendiamo le cure accessibili.</h2>
+            <p>La tua donazione sostiene percorsi odontoiatrici e chirurgici gratuiti per le persone con disabilità, in un ambiente pensato per ridurre lo stress.</p>
             <div class="donation-example" data-donation-example data-path-cost="4000" hidden>
-              <label for="donation-amount">Prova un importo</label>
-              <input id="donation-amount" type="range" min="10" max="100" step="5" value="25">
-              <span data-donation-value aria-hidden="true"></span>
-              <p aria-live="polite" aria-atomic="true">Con <strong data-donation-count></strong> donazioni uguali si copre un percorso di cura da <strong>4.000 €</strong>.</p>
+              <fieldset>
+                <legend>Quanto possiamo fare insieme?</legend>
+                <div class="donation-example__choices">
+                  <label>
+                    <input type="radio" name="donation-amount" value="25" checked>
+                    <span>25 €</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="donation-amount" value="50">
+                    <span>50 €</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="donation-amount" value="100">
+                    <span>100 €</span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="donation-example__calculation" aria-live="polite" aria-atomic="true">
+                <span><strong data-donation-count></strong> donazioni</span>
+                <span>× <strong data-donation-value></strong></span>
+                <span>= <strong>4.000 €</strong></span>
+              </p>
+              <p class="donation-example__note">Un esempio basato sulla <a href="il-piano.html#costo-percorso">stima di progetto</a> per un percorso completo.</p>
             </div>
             <a class="btn btn--solid" href="https://xpay.nexigroup.com/hpp/donaitalia/pbl/fbf58215-796e-4d02-bb6e-f87f455bbc30_bf0f11e8">Dona ora con Nexi</a>
             <p class="donation-feature__note">Scegli l’importo della donazione sulla pagina Nexi.</p>
           </div>
-          <div class="donation-feature__photo">
-            <img src="assets/img/foto-sorriso.jpg" width="1500" height="1120" alt="Una bambina sorride guardando la persona che le sta accanto" decoding="async">
+          <div class="donation-feature__photos">
+            <figure class="donation-feature__photo is-current" data-donation-photo="25">
+              <img src="assets/img/foto-sorriso.jpg" alt="Una bambina sorride alla persona accanto a lei" decoding="async">
+              <figcaption>La persona al centro</figcaption>
+            </figure>
+            <figure class="donation-feature__photo" data-donation-photo="50" aria-hidden="true">
+              <img src="assets/img/foto-mani.jpg" alt="Un medico tiene la mano di una persona" decoding="async">
+              <figcaption>Il tempo di prendersi cura</figcaption>
+            </figure>
+            <figure class="donation-feature__photo" data-donation-photo="100" aria-hidden="true">
+              <img src="assets/img/foto-team.jpg" alt="Operatori sanitari si abbracciano in sala operatoria" decoding="async">
+              <figcaption>La cura è un lavoro di squadra</figcaption>
+            </figure>
           </div>
         </section>
         <div class="donate">
@@ -156,7 +186,7 @@
         <div class="stats reveal">
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="4000">4.000</span>&nbsp;€</div>
-            <div class="stat__label">finanziano un percorso completo, dalla segnalazione al follow-up</div>
+            <div class="stat__label">costo stimato di un percorso completo, dalla segnalazione al follow-up</div>
           </div>
           <div class="stat">
             <div class="stat__value"><span data-counter data-value="0">0</span>&nbsp;€</div>

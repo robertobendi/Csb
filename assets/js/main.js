@@ -64,19 +64,24 @@
 
   var donationExample = document.querySelector("[data-donation-example]");
   if (donationExample) {
-    var donationAmount = donationExample.querySelector("input");
+    var donationPhotos = document.querySelectorAll("[data-donation-photo]");
     var donationValue = donationExample.querySelector("[data-donation-value]");
     var donationCount = donationExample.querySelector("[data-donation-count]");
     var pathCost = Number(donationExample.getAttribute("data-path-cost"));
     var updateDonationExample = function () {
-      var amount = donationAmount.valueAsNumber;
+      var selection = donationExample.querySelector("input:checked").value;
+      var amount = Number(selection);
       donationValue.textContent = formatNumber(amount, 0) + " €";
-      donationAmount.setAttribute("aria-valuetext", donationValue.textContent);
-      donationCount.textContent = formatNumber(Math.ceil(pathCost / amount), 0);
+      donationCount.textContent = formatNumber(pathCost / amount, 0);
+      donationPhotos.forEach(function (photo) {
+        var current = photo.getAttribute("data-donation-photo") === selection;
+        photo.classList.toggle("is-current", current);
+        photo.setAttribute("aria-hidden", String(!current));
+      });
     };
 
     updateDonationExample();
-    donationAmount.addEventListener("input", updateDonationExample);
+    donationExample.addEventListener("change", updateDonationExample);
     donationExample.hidden = false;
   }
 
